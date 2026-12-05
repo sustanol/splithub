@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SplitHub</title>
+<script src="https://telegram.org"></script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background-color: var(--tg-theme-bg-color, #ffffff); color: var(--tg-theme-text-color, #000000); margin: 0; padding: 16px; }
+.header { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+.subtitle { color: var(--tg-theme-hint-color, #888888); font-size: 14px; margin-bottom: 20px; }
+.card { background-color: var(--tg-theme-secondary-bg-color, #f4f4f5); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+.card-title { font-weight: 600; font-size: 16px; margin-bottom: 6px; }
+.card-desc { font-size: 13px; color: var(--tg-theme-hint-color, #777777); margin-bottom: 12px; }
+.btn { background-color: var(--tg-theme-button-color, #2481cc); color: var(--tg-theme-button-text-color, #ffffff); border: none; border-radius: 10px; padding: 12px; width: 100%; font-size: 15px; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="header" id="greeting">Привет! 👋</div>
+<div class="subtitle">Добро пожаловать в мини-приложение SplitHub</div>
+<div class="card">
+<div class="card-title">💳 Мой баланс: 0 ₽</div>
+<div class="card-desc">Здесь будет отображаться ваша статистика и активные операции.</div>
+<button class="btn" onclick="actionClick('Новый расчёт')">➕ Создать новый сплит</button>
+</div>
+<div class="card">
+<div class="card-title">📦 История операций</div>
+<div class="card-desc">У вас пока нет активных заказов или разделённых счетов.</div>
+</div>
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+if (user && user.first_name) {
+    document.getElementById('greeting').innerText = 'Привет, ' + user.first_name + '! 👋';
+}
+function actionClick(actionName) {
+    tg.showAlert('Вы нажали: ' + actionName + '. Здесь можно открыть форму ввода!');
+}
+</script>
+</body>
+</html>
